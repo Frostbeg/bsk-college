@@ -54,14 +54,15 @@ python -m http.server 8091 --bind 127.0.0.1
 
 ## Публикация
 
-Проброс через Serveo (нужен запущенный локальный сервер на 8091):
+Сайт размещён на GitHub Pages:
 
-```bash
-ssh -o StrictHostKeyChecking=no -R 80:127.0.0.1:8091 serveo.net
-```
+- https://frostbeg.github.io/bsk-college/
+- Репозиторий: https://github.com/Frostbeg/bsk-college
 
-Публичный адрес выдаётся в выводе SSH. Serveo показывает предупреждение «Continue to Site»
-один раз на посетителя.
+GitHub Pages собирает сайт из ветки `main` автоматически: после `git push` изменения
+появляются на публичном адресе через 1–2 минуты.
+
+Локальный предпросмотр по-прежнему через `python -m http.server 8091`.
 
 ## Дисклеймер
 
