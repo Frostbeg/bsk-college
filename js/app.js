@@ -220,8 +220,7 @@
 
   /* ---------- Apple Liquid Glass: блик под курсором ---------- */
   if (doc.documentElement.classList.contains("glass")) {
-    var glassSelector = ".card, .pcard, .news-card, .service, .contact-form, " +
-      ".page-hero__card, .hero__card, .btn, .chip, .badge, .a11y-btn, .mobile-menu";
+    var glassSelector = ".btn, .a11y-btn, .burger, .snackbar, .chips, .chip";
     var activeGlass = null;
 
     function resetGlass() {

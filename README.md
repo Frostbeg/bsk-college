@@ -25,13 +25,15 @@
 
 - Чистый HTML/CSS/JS без сборщика и фреймворков.
 - `css/styles.css` — дизайн-система и адаптив.
-- `css/liquid-glass.css` — слой Apple Liquid Glass: включается только на iPhone, iPad и Mac
-  (класс `glass` на `<html>`, тёмный/светлый материал, хроматическая аберрация на кромках,
-  блик и «карамельная» полоса света под курсором). Учитывает `prefers-reduced-transparency`.
+- `css/liquid-glass.css` — слой Apple Liquid Glass по официальным принципам Apple: материал
+  только для слоя управления (навигация, кнопки, сегмент-контрол, лист меню, уведомление),
+  а не для контентных карточек. Учитывает Reduce Transparency, Increase Contrast и
+  Reduce Motion; есть фолбэк без `backdrop-filter`.
 - `js/app.js` — меню, скролл-прогресс, reveal-анимации, счётчики, фильтр специальностей,
-  режим для слабовидящих, валидация демо-формы.
+  режим для слабовидящих, валидация демо-формы, блик стекла под курсором.
 - Шрифты Google Fonts (Golos Text, Unbounded, Material Symbols), изображения — локальные.
-- Lighthouse на главной и контактах: accessibility 1.0, best practices 1.0, SEO 1.0.
+- Lighthouse на главной, специальностях и контактах (со стеклом и без): accessibility 1.0,
+  best practices 1.0, SEO 1.0.
 
 ## Генерация внутренних страниц
 

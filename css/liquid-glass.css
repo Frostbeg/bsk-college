@@ -1,658 +1,452 @@
 /* ============================================================
-   БСК — Apple Liquid Glass layer · «candy» edition
-   Подключается только когда на <html> стоит класс .glass
-   (выставляется скриптом на iPhone / iPad / Mac).
+   БСК — Liquid Glass (по гайдлайнам Apple)
+   ------------------------------------------------------------
+   Принципы из документации Apple:
+   • Liquid Glass — отдельный функциональный слой для навигации
+     и элементов управления, а не для контента;
+   • материал используется сдержанно, чтобы не отвлекать от контента;
+   • цвет — только там, где он несёт смысл (главное действие, выбор);
+   • при прокрутке под панелью работает scroll edge effect;
+   • формы вложенных элементов концентричны, у листов увеличенный радиус;
+   • уважаются Reduce Transparency, Reduce Motion и Increase Contrast.
+
+   Слой включается только на iPhone / iPad / Mac (класс .glass).
    ============================================================ */
 
 html.glass {
-  --lg-blur: 30px;
-  --lg-blur-lg: 44px;
-  --lg-sat: 200%;
-  --lg-radius: 22px;
-  --lg-radius-lg: 28px;
+  --lg-blur: 28px;
+  --lg-sat: 180%;
+  --lg-sheet-radius: 34px;
+  --lg-pill: 999px;
+  --lg-spring: cubic-bezier(.32, .72, 0, 1);
 
-  --lg-gx: 16%;
+  /* позиция блика, обновляется скриптом */
+  --lg-gx: 20%;
   --lg-gy: 0%;
-
-  --lg-cyan: #00e5ff;
-  --lg-pink: #ff2d92;
-  --lg-mint: #7dffd4;
-  --lg-violet: #8a7dff;
-}
-
-/* ---------- материал: светлое стекло ---------- */
-html.glass :is(
-  .header,
-  .card:not(.card--ink):not(.card--orange),
-  .pcard,
-  .service:not(.service--wide),
-  .badge:not(.badge--orange):not(.badge--light),
-  .btn--outline
-) {
-  background:
-    radial-gradient(130% 110% at var(--lg-gx) var(--lg-gy),
-      rgba(255, 255, 255, .92), rgba(255, 255, 255, 0) 58%),
-    linear-gradient(155deg,
-      rgba(255, 255, 255, .72) 0%,
-      rgba(255, 255, 255, .36) 44%,
-      rgba(255, 255, 255, .58) 72%,
-      rgba(255, 255, 255, .68) 100%),
-    radial-gradient(90% 70% at 100% 100%, rgba(0, 229, 255, .10), transparent 60%),
-    radial-gradient(80% 70% at 0% 100%, rgba(255, 45, 146, .08), transparent 60%);
-  border: 1px solid rgba(255, 255, 255, .82);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06) contrast(1.02);
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06) contrast(1.02);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 255, 255, .45),
-    inset 1px 0 0 rgba(255, 255, 255, .65),
-    inset -1px 0 0 rgba(255, 255, 255, .65),
-    inset 0 -16px 26px -20px rgba(18, 19, 22, .22),
-    inset 0 10px 30px -26px rgba(255, 255, 255, .9),
-    0 0 0 1px rgba(0, 229, 255, .07),
-    0 0 26px -12px rgba(255, 45, 146, .22),
-    0 22px 48px -32px rgba(18, 19, 22, .55),
-    0 2px 10px -8px rgba(18, 19, 22, .32);
-  color: var(--ink);
-}
-
-/* ---------- материал: тёмное стекло ---------- */
-html.glass :is(
-  .news-card,
-  .contact-form,
-  .page-hero__card,
-  .service--wide,
-  .mobile-menu,
-  .card--ink
-) {
-  background:
-    radial-gradient(130% 110% at var(--lg-gx) var(--lg-gy),
-      rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 56%),
-    linear-gradient(155deg,
-      rgba(48, 52, 62, .92) 0%,
-      rgba(24, 26, 32, .86) 50%,
-      rgba(18, 19, 22, .92) 100%),
-    radial-gradient(90% 70% at 100% 100%, rgba(0, 229, 255, .14), transparent 62%),
-    radial-gradient(80% 70% at 0% 100%, rgba(255, 45, 146, .14), transparent 62%);
-  border: 1px solid rgba(255, 255, 255, .22);
-  -webkit-backdrop-filter: blur(var(--lg-blur-lg)) saturate(var(--lg-sat)) brightness(1.05);
-  backdrop-filter: blur(var(--lg-blur-lg)) saturate(var(--lg-sat)) brightness(1.05);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .34),
-    inset 0 -1px 0 rgba(255, 255, 255, .12),
-    inset 1px 0 0 rgba(255, 255, 255, .18),
-    inset -1px 0 0 rgba(255, 255, 255, .18),
-    inset 0 -18px 28px -22px rgba(0, 0, 0, .6),
-    inset 0 12px 34px -28px rgba(255, 255, 255, .5),
-    0 0 0 1px rgba(0, 229, 255, .10),
-    0 0 30px -14px rgba(255, 45, 146, .30),
-    0 30px 66px -42px rgba(0, 0, 0, .9),
-    0 3px 14px -9px rgba(0, 0, 0, .65);
-  color: var(--paper);
-}
-
-/* ---------- контекст для слоёв ---------- */
-html.glass :is(
-  .card, .pcard, .news-card, .service, .contact-form,
-  .page-hero__card, .btn, .chip, .badge, .a11y-btn
-) { position: relative; }
-
-/* ============================================================
-   Хроматическая аберрация: радужная кромка-линза
-   ============================================================ */
-html.glass :is(
-  .card,
-  .pcard,
-  .news-card,
-  .service,
-  .contact-form,
-  .page-hero__card,
-  .hero__card
-)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: inherit;
-  padding: 1.4px;
-  background: conic-gradient(from 215deg at 50% 50%,
-    rgba(0, 229, 255, .95) 0deg,
-    rgba(255, 255, 255, .30) 42deg,
-    rgba(255, 45, 146, .95) 84deg,
-    rgba(255, 255, 255, .22) 128deg,
-    rgba(125, 255, 212, .80) 176deg,
-    rgba(255, 255, 255, .18) 220deg,
-    rgba(138, 125, 255, .85) 264deg,
-    rgba(255, 255, 255, .24) 310deg,
-    rgba(0, 229, 255, .95) 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: .62;
-  pointer-events: none;
-  filter: saturate(150%);
-  transition: opacity .4s var(--ease, ease);
-}
-
-html.glass :is(
-  .contact-form,
-  .news-card,
-  .page-hero__card,
-  .service--wide,
-  .card--ink,
-  .mobile-menu
-)::before { opacity: .9; }
-
-html.glass :is(.card, .pcard, .news-card, .service, .contact-form, .page-hero__card):hover::before {
-  opacity: 1;
-  animation: lg-irid 3.2s linear infinite;
-}
-
-@keyframes lg-irid {
-  to { filter: saturate(170%) hue-rotate(360deg); }
 }
 
 /* ============================================================
-   Блик + «карамельная» полоса света
-   ============================================================ */
-html.glass :is(
-  .card,
-  .pcard,
-  .news-card,
-  .service,
-  .contact-form,
-  .page-hero__card,
-  .hero__card,
-  .btn,
-  .chip,
-  .badge,
-  .a11y-btn
-)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(260% 180% at var(--lg-gx) var(--lg-gy),
-      rgba(255, 255, 255, .62) 0%,
-      rgba(255, 255, 255, .16) 26%,
-      rgba(255, 255, 255, 0) 52%),
-    linear-gradient(112deg,
-      transparent 30%,
-      rgba(255, 255, 255, .0) 42%,
-      rgba(255, 255, 255, .42) 50%,
-      rgba(255, 255, 255, 0) 58%,
-      transparent 70%);
-  background-size: auto, 260% 100%;
-  background-position: 0 0, 140% 0;
-  background-repeat: no-repeat;
-  opacity: 0;
-  mix-blend-mode: soft-light;
-  transition: opacity .5s var(--ease, ease);
-}
-
-html.glass :is(
-  .card,
-  .pcard,
-  .news-card,
-  .service,
-  .contact-form,
-  .page-hero__card,
-  .hero__card,
-  .btn,
-  .chip,
-  .badge,
-  .a11y-btn
-):hover::after {
-  opacity: .95;
-  animation: lg-sheen 1.15s var(--ease-out, cubic-bezier(.16, 1, .3, 1)) 1;
-}
-
-@keyframes lg-sheen {
-  from { background-position: 0 0, 140% 0; }
-  to   { background-position: 0 0, -40% 0; }
-}
-
-/* ============================================================
-   Скругления
-   ============================================================ */
-html.glass .card,
-html.glass .pcard,
-html.glass .service { border-radius: var(--lg-radius); }
-
-html.glass .news-card,
-html.glass .hero__frame,
-html.glass .hero__frame img,
-html.glass .map-card,
-html.glass .article-cover,
-html.glass .life__tile,
-html.glass .news-feature__media,
-html.glass .news-feature { overflow: hidden; border-radius: var(--lg-radius-lg); }
-
-html.glass .contact-form,
-html.glass .page-hero__card,
-html.glass .hero__card { border-radius: var(--lg-radius-lg); }
-
-html.glass .mobile-menu { border-radius: 0 0 var(--lg-radius-lg) var(--lg-radius-lg); }
-
-html.glass :is(.btn, .chip, .badge, .a11y-btn) { border-radius: 100px; }
-
-/* ============================================================
-   Шапка
+   1. Навигационная панель
    ============================================================ */
 html.glass .header {
-  border-radius: 0;
-  border-bottom-color: rgba(255, 255, 255, .55);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, .80), rgba(255, 255, 255, .60)),
-    radial-gradient(60% 160% at 12% -40%, rgba(0, 229, 255, .16), transparent 70%),
-    radial-gradient(50% 160% at 88% -40%, rgba(255, 45, 146, .14), transparent 70%);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
+    linear-gradient(180deg,
+      rgba(250, 248, 243, .74) 0%,
+      rgba(247, 244, 237, .60) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.04);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.04);
   box-shadow:
-    inset 0 -1px 0 rgba(255, 255, 255, .65),
-    0 1px 0 rgba(18, 19, 22, .05);
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    0 1px 0 rgba(18, 19, 22, .04);
 }
 
+html.glass .header.is-scrolled {
+  background:
+    linear-gradient(180deg,
+      rgba(250, 248, 243, .86) 0%,
+      rgba(247, 244, 237, .74) 100%);
+  border-bottom-color: rgba(18, 19, 22, .06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 14px 34px -30px rgba(18, 19, 22, .55);
+}
+
+/* scroll edge effect: мягкое размытие контента под панелью */
+html.glass .header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 30px;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity .3s var(--ease, ease);
+}
+
+html.glass .header.is-scrolled::before { opacity: 1; }
+
+/* тонкая спектральная кромка — след оптики стекла, а не декор */
 html.glass .header::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: 0;
   height: 1px;
   pointer-events: none;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(0, 229, 255, .55) 22%,
+    rgba(0, 229, 255, .22) 18%,
     rgba(255, 255, 255, .95) 50%,
-    rgba(255, 45, 146, .55) 78%,
+    rgba(255, 45, 146, .20) 82%,
     transparent 100%);
-  opacity: .85;
+  opacity: 0;
+  transition: opacity .3s var(--ease, ease);
 }
 
-html.glass .header.is-scrolled {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .66)),
-    radial-gradient(60% 160% at 12% -40%, rgba(0, 229, 255, .18), transparent 70%),
-    radial-gradient(50% 160% at 88% -40%, rgba(255, 45, 146, .16), transparent 70%);
-  border-bottom-color: rgba(18, 19, 22, .08);
+html.glass .header.is-scrolled::after { opacity: .8; }
+
+/* сгруппированные пункты навигации — один общий фон, без второго стекла */
+html.glass .nav {
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+html.glass .nav__link {
+  isolation: isolate;
+  padding-inline: 10px;
+  margin-inline: -4px;
+  border-radius: var(--lg-pill);
+  transition: color .2s var(--ease, ease);
+}
+
+html.glass .nav__link::after { display: none; }
+
+html.glass .nav__link::before {
+  content: "";
+  position: absolute;
+  inset: -5px -6px;
+  z-index: -1;
+  border-radius: var(--lg-pill);
+  background: transparent;
+  transition: background-color .22s var(--ease, ease), box-shadow .22s var(--ease, ease);
+}
+
+html.glass .nav__link:hover::before {
+  background: rgba(255, 255, 255, .55);
+}
+
+html.glass .nav__link.is-active::before {
+  background: rgba(255, 255, 255, .92);
   box-shadow:
-    inset 0 -1px 0 rgba(255, 255, 255, .8),
-    0 22px 48px -38px rgba(18, 19, 22, .65);
+    0 1px 2px rgba(18, 19, 22, .10),
+    0 0 0 .5px rgba(18, 19, 22, .06);
 }
 
 /* ============================================================
-   Кнопки — глянцевая карамель
+   2. Кнопки — стеклянные контролы
    ============================================================ */
-html.glass .btn {
-  border-radius: 100px;
-  overflow: hidden;
+html.glass :is(.btn, .a11y-btn, .burger, .snackbar) {
+  position: relative;
   isolation: isolate;
 }
 
-/* переключатель версии для слабовидящих живёт только на тёмной полосе */
-html.glass .a11y-btn {
-  background:
-    radial-gradient(120% 150% at 18% 0%, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0) 60%),
-    linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04));
-  border-color: rgba(255, 255, 255, .38);
-  color: rgba(244, 240, 232, .95);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .32),
-    0 10px 22px -18px rgba(0, 0, 0, .8);
+/* общая кромка: блик сверху, лёгкая дисперсия снизу */
+html.glass :is(.btn, .a11y-btn, .burger, .snackbar)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, .95) 0%,
+    rgba(0, 229, 255, .20) 16%,
+    rgba(255, 255, 255, .10) 42%,
+    rgba(255, 255, 255, .06) 66%,
+    rgba(255, 45, 146, .16) 86%,
+    rgba(255, 255, 255, .55) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .9;
 }
 
+html.glass .btn {
+  border-radius: var(--lg-pill);
+  border-width: 1px;
+  overflow: hidden;
+  transition:
+    background-color .25s var(--ease, ease),
+    color .25s var(--ease, ease),
+    border-color .25s var(--ease, ease),
+    transform .3s var(--lg-spring),
+    box-shadow .25s var(--ease, ease);
+}
+
+html.glass .btn:active { transform: scale(.97); }
+
+/* вторичное действие на светлом фоне */
 html.glass .btn--outline {
-  border-color: rgba(255, 255, 255, .85);
+  background:
+    radial-gradient(120% 140% at var(--lg-gx) var(--lg-gy),
+      rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 60%),
+    rgba(255, 255, 255, .46);
+  border-color: rgba(255, 255, 255, .7);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(20px) saturate(var(--lg-sat));
+  backdrop-filter: blur(20px) saturate(var(--lg-sat));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 10px 24px -20px rgba(18, 19, 22, .6);
 }
 
-/* на тёмных секциях — тёмное стекло, а не молочное */
-html.glass :is(.hero, .section--ink, .page-hero, .cta-band, .band, .life) .btn--outline.btn--outline {
-  background:
-    radial-gradient(120% 140% at 18% 0%, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 58%),
-    linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03));
-  border-color: rgba(255, 255, 255, .42);
-  color: var(--paper);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .34),
-    inset 0 -1px 0 rgba(255, 255, 255, .08),
-    0 0 0 1px rgba(0, 229, 255, .10),
-    0 14px 30px -22px rgba(0, 0, 0, .85);
-}
-html.glass .btn--outline::after {
-  background:
-    radial-gradient(240% 170% at var(--lg-gx) var(--lg-gy),
-      rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, .5), transparent 48%);
-  opacity: .8;
-  mix-blend-mode: soft-light;
-}
 html.glass .btn--outline:hover {
   background: rgba(18, 19, 22, .92);
   border-color: rgba(18, 19, 22, .92);
   color: var(--paper);
 }
 
+/* вторичное действие на тёмном фоне — тёмное стекло */
+html.glass :is(.hero, .section--ink, .page-hero, .cta-band, .band, .life) .btn--outline {
+  background:
+    radial-gradient(120% 140% at var(--lg-gx) var(--lg-gy),
+      rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 62%),
+    rgba(255, 255, 255, .07);
+  border-color: rgba(255, 255, 255, .38);
+  color: var(--paper);
+  -webkit-backdrop-filter: blur(22px) saturate(var(--lg-sat));
+  backdrop-filter: blur(22px) saturate(var(--lg-sat));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .32),
+    0 14px 30px -24px rgba(0, 0, 0, .85);
+}
+
+html.glass :is(.hero, .section--ink, .page-hero, .cta-band, .band, .life) .btn--outline:hover {
+  background:
+    radial-gradient(120% 140% at var(--lg-gx) var(--lg-gy),
+      rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 62%),
+    rgba(255, 255, 255, .16);
+  border-color: rgba(255, 255, 255, .62);
+  color: var(--paper);
+}
+
+/* главное действие — prominent-стекло с акцентным тоном */
 html.glass .btn--primary {
   background:
-    radial-gradient(120% 150% at 18% -10%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, .28), transparent 46%),
-    linear-gradient(160deg, #ff8a55 0%, #ff5a1f 46%, #f04a12 100%);
-  border-color: rgba(255, 255, 255, .45);
+    radial-gradient(130% 160% at 18% -12%,
+      rgba(255, 255, 255, .72), rgba(255, 255, 255, 0) 54%),
+    linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(160deg, #ff7a45 0%, #ff5a1f 52%, #ee4a13 100%);
+  border-color: rgba(255, 255, 255, .38);
   color: var(--ink);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .25);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .85),
-    inset 0 -2px 7px rgba(150, 40, 5, .32),
-    0 0 0 1px rgba(0, 229, 255, .16),
-    0 0 22px -8px rgba(255, 45, 146, .5),
-    0 16px 30px -16px rgba(255, 90, 31, .9);
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    inset 0 -2px 6px rgba(150, 40, 5, .25),
+    0 14px 30px -18px rgba(255, 90, 31, .75);
 }
+
 html.glass .btn--primary:hover {
   background:
-    radial-gradient(120% 150% at 18% -10%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 54%),
-    linear-gradient(180deg, rgba(255, 255, 255, .38), transparent 48%),
-    linear-gradient(160deg, #ff9866 0%, #ff6a32 46%, #f5521b 100%);
+    radial-gradient(130% 160% at 18% -12%,
+      rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 56%),
+    linear-gradient(160deg, #ff8b5c 0%, #ff6a33 52%, #f2511b 100%);
   color: var(--ink);
 }
 
 html.glass .btn--ink {
   background:
-    radial-gradient(120% 150% at 18% -10%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 52%),
-    linear-gradient(160deg, rgba(64, 68, 78, .96), rgba(20, 22, 27, .99));
-  border-color: rgba(255, 255, 255, .2);
+    radial-gradient(120% 150% at 18% -10%,
+      rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 56%),
+    rgba(24, 26, 31, .92);
+  border-color: rgba(255, 255, 255, .18);
   color: var(--paper);
+  -webkit-backdrop-filter: blur(20px) saturate(var(--lg-sat));
+  backdrop-filter: blur(20px) saturate(var(--lg-sat));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .3),
-    0 0 0 1px rgba(0, 229, 255, .12),
-    0 18px 34px -22px rgba(0, 0, 0, .85);
-}
-html.glass .btn--ink:hover {
-  background: linear-gradient(160deg, rgba(78, 83, 95, .98), rgba(28, 30, 36, 1));
-  color: var(--paper);
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    0 16px 32px -24px rgba(0, 0, 0, .9);
 }
 
 html.glass .btn--ghost {
-  border-color: rgba(255, 255, 255, .38);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04));
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .3);
+  -webkit-backdrop-filter: blur(20px) saturate(var(--lg-sat));
+  backdrop-filter: blur(20px) saturate(var(--lg-sat));
 }
 
 /* ============================================================
-   Чипы и бейджи
+   3. Переключатель версии для слабовидящих
    ============================================================ */
-html.glass .chip {
-  position: relative;
-  background:
-    radial-gradient(130% 110% at var(--lg-gx) var(--lg-gy),
-      rgba(255, 255, 255, .92), rgba(255, 255, 255, 0) 58%),
-    linear-gradient(155deg,
-      rgba(255, 255, 255, .72) 0%,
-      rgba(255, 255, 255, .36) 44%,
-      rgba(255, 255, 255, .58) 72%,
-      rgba(255, 255, 255, .68) 100%);
-  border: 1px solid rgba(255, 255, 255, .82);
-  color: var(--ink);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 255, 255, .45),
-    0 0 0 1px rgba(0, 229, 255, .07),
-    0 10px 22px -18px rgba(18, 19, 22, .5);
-  overflow: hidden;
-}
-
-/* на тёмных секциях чипы — тёмное стекло */
-html.glass .section--ink .chip {
-  background:
-    radial-gradient(120% 150% at 18% 0%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 60%),
-    linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03));
+html.glass .a11y-btn {
   border-color: rgba(255, 255, 255, .30);
-  color: rgba(244, 240, 232, .94);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .28),
-    0 0 0 1px rgba(0, 229, 255, .08),
-    0 12px 24px -20px rgba(0, 0, 0, .85);
+  background:
+    radial-gradient(120% 150% at var(--lg-gx) var(--lg-gy),
+      rgba(255, 255, 255, .20), rgba(255, 255, 255, 0) 62%),
+    rgba(255, 255, 255, .07);
+  color: rgba(244, 240, 232, .92);
+  -webkit-backdrop-filter: blur(18px) saturate(var(--lg-sat));
+  backdrop-filter: blur(18px) saturate(var(--lg-sat));
+  transition: background-color .2s var(--ease, ease), border-color .2s var(--ease, ease),
+              transform .3s var(--lg-spring);
 }
-html.glass .section--ink .chip:hover { border-color: var(--paper); color: var(--paper); }
 
-html.glass .chip::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .5), transparent 52%);
-  opacity: .7;
-  mix-blend-mode: soft-light;
+html.glass .a11y-btn:active { transform: scale(.96); }
+
+/* ============================================================
+   4. Чипы специальностей — сегментированный контрол
+   ============================================================ */
+html.glass .chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--lg-pill);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(24px) saturate(var(--lg-sat));
+  backdrop-filter: blur(24px) saturate(var(--lg-sat));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    inset 0 -1px 0 rgba(0, 0, 0, .18),
+    0 16px 34px -30px rgba(0, 0, 0, .9);
+}
+
+html.glass .chip {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(244, 240, 232, .88);
+  transition: background-color .22s var(--ease, ease), color .22s var(--ease, ease),
+              box-shadow .22s var(--ease, ease);
+}
+
+html.glass .chip:hover {
+  background: rgba(255, 255, 255, .10);
+  color: var(--paper);
 }
 
 html.glass .chip.is-active {
-  background:
-    radial-gradient(120% 150% at 20% -10%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, .3), transparent 46%),
-    linear-gradient(160deg, #ff8a55, #ff5a1f 55%, #f04a12);
-  border-color: rgba(255, 255, 255, .45);
+  background: linear-gradient(180deg, #ff7a45, #ff5a1f);
   color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    0 2px 8px -2px rgba(255, 90, 31, .55);
+}
+
+/* ============================================================
+   5. Круглая кнопка меню
+   ============================================================ */
+html.glass .burger {
+  border: 0;
+  background: rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(18px) saturate(var(--lg-sat));
+  backdrop-filter: blur(18px) saturate(var(--lg-sat));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .85),
-    0 0 0 1px rgba(0, 229, 255, .18),
-    0 0 20px -8px rgba(255, 45, 146, .55),
-    0 12px 24px -16px rgba(255, 90, 31, .95);
+    0 6px 16px -14px rgba(18, 19, 22, .6);
+  transition: transform .3s var(--lg-spring), background-color .2s var(--ease, ease);
 }
 
-html.glass .badge--orange {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 48%),
-    linear-gradient(160deg, #ff8a55, #ff5a1f);
-  border-color: rgba(255, 255, 255, .4);
-  color: var(--ink);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .7),
-    0 0 16px -8px rgba(255, 45, 146, .5);
-}
-
-html.glass .badge--light {
-  background: rgba(255, 255, 255, .88);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
-  box-shadow: inset 0 1px 0 #fff, 0 6px 16px -12px rgba(18, 19, 22, .5);
-}
-
-/* бейджи на тёмном фоне остаются тёмным стеклом */
-html.glass :is(.page-hero__card, .openday) .badge:not(.badge--orange) {
-  background: rgba(255, 255, 255, .12);
-  border-color: rgba(255, 255, 255, .45);
-  color: var(--paper);
-}
+html.glass .burger:active { transform: scale(.94); }
 
 /* ============================================================
-   Акцентные плитки
+   6. Мобильное меню — вставной лист с увеличенным радиусом
    ============================================================ */
-html.glass .card--orange,
-html.glass .life__tile--orange {
-  background:
-    radial-gradient(120% 130% at 18% -10%, rgba(255, 255, 255, .72), rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, .26), transparent 46%),
-    linear-gradient(158deg, #ff8a55, #ff5a1f 56%, #ef4a15);
-  border: 1px solid rgba(255, 255, 255, .42);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .85),
-    inset 0 -16px 24px -18px rgba(140, 36, 4, .35),
-    0 0 0 1px rgba(0, 229, 255, .12),
-    0 0 30px -12px rgba(255, 45, 146, .45),
-    0 22px 46px -30px rgba(255, 90, 31, .85);
-}
-
-html.glass .life__tile--blue {
-  background:
-    radial-gradient(120% 130% at 18% -10%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, .18), transparent 46%),
-    linear-gradient(158deg, #5877ff, #3b5bdb 55%, #2440ad);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .5),
-    0 0 0 1px rgba(0, 229, 255, .16),
-    0 22px 46px -30px rgba(30, 55, 150, .9);
-}
-
-html.glass .service--wide {
-  border-radius: var(--lg-radius);
-}
-
-html.glass .service--wide:hover {
-  background:
-    radial-gradient(120% 130% at 18% -10%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, .26), transparent 46%),
-    linear-gradient(158deg, #ff8a55, #ff5a1f 56%, #ef4a15);
-  border-color: rgba(255, 255, 255, .4);
-  color: var(--ink);
-}
-
-html.glass .service--wide:hover .service__text { color: rgba(18, 19, 22, .72); }
-html.glass .service--wide:hover .service__arrow { color: var(--ink); }
-
-/* ---------- карточки при наведении ---------- */
-html.glass .pcard:hover {
-  background:
-    radial-gradient(120% 120% at 18% -10%, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 54%),
-    linear-gradient(158deg, rgba(58, 62, 72, .98), rgba(20, 22, 27, 1));
-  border-color: rgba(255, 255, 255, .2);
-  color: var(--paper);
-}
-
-html.glass .card:hover,
-html.glass .news-card:hover,
-html.glass .service:hover {
-  transform: translateY(-4px) scale(1.005);
-}
-
-html.glass .news-card { overflow: hidden; }
-html.glass .news-card__media img { border-radius: 0; }
-
-/* ============================================================
-   Поля формы
-   ============================================================ */
-html.glass .field input,
-html.glass .field textarea {
-  border-radius: 14px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .04));
-  border-color: rgba(255, 255, 255, .24);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .18),
-    inset 0 -8px 16px -14px rgba(0, 0, 0, .5);
-}
-
-html.glass .field input:focus,
-html.glass .field textarea:focus {
-  border-color: rgba(125, 255, 212, .6);
-  background: rgba(255, 255, 255, .12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .25),
-    0 0 0 3px rgba(0, 229, 255, .16),
-    0 0 22px -10px rgba(0, 229, 255, .5);
-}
-
-/* ============================================================
-   Мелкие детали
-   ============================================================ */
-html.glass .a11y-btn { overflow: hidden; }
-html.glass .brand__cube { filter: drop-shadow(0 4px 12px rgba(18, 19, 22, .22)); }
-
-html.glass .page-hero__photo,
-html.glass .article-cover {
-  border-radius: var(--lg-radius-lg);
-  overflow: hidden;
-}
-html.glass .page-hero__photo img,
-html.glass .article-cover img { border-radius: inherit; }
-
 html.glass .mobile-menu {
-  overflow-y: auto;
-  border-top: 0;
+  inset: 0 8px 8px;
+  padding:
+    calc(env(safe-area-inset-top) + 128px)
+    var(--pad)
+    calc(env(safe-area-inset-bottom) + 24px);
+  border-radius: 0 0 var(--lg-sheet-radius) var(--lg-sheet-radius);
+  background:
+    radial-gradient(120% 80% at 20% 0%,
+      rgba(58, 64, 78, .55), rgba(255, 255, 255, 0) 60%),
+    rgba(18, 20, 24, .96);
+  border: 1px solid rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(30px) saturate(var(--lg-sat));
+  backdrop-filter: blur(30px) saturate(var(--lg-sat));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .18),
-    0 40px 80px -40px rgba(0, 0, 0, .9);
+    0 40px 90px -40px rgba(0, 0, 0, .9);
+  transition:
+    transform .5s var(--lg-spring),
+    visibility .5s;
+}
+
+html.glass .mobile-menu.is-open { transform: none; }
+
+/* ============================================================
+   7. Уведомление
+   ============================================================ */
+html.glass .snackbar {
+  background: rgba(250, 248, 243, .82);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(24px) saturate(var(--lg-sat));
+  backdrop-filter: blur(24px) saturate(var(--lg-sat));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 22px 50px -24px rgba(0, 0, 0, .55);
 }
 
 /* ============================================================
-   Доступность
+   8. Доступность: прозрачность, контраст, движение
    ============================================================ */
 @media (prefers-reduced-transparency: reduce) {
-  html.glass :is(
-    .header, .card, .pcard, .news-card, .service, .contact-form,
-    .page-hero__card, .hero__card, .mobile-menu, .chip, .badge,
-    .a11y-btn, .btn--outline
-  ) {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-  html.glass :is(.card, .pcard, .news-card, .service, .contact-form, .page-hero__card, .hero__card)::before,
-  html.glass :is(.card, .pcard, .news-card, .service, .contact-form, .page-hero__card, .hero__card)::after {
-    display: none;
-  }
   html.glass .header {
     background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     border-bottom-color: var(--line);
   }
-  html.glass :is(.contact-form, .news-card, .mobile-menu, .card--ink) {
+  html.glass .header::before { display: none; }
+  html.glass .mobile-menu {
     background: var(--ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
-  html.glass .page-hero__card { background: rgba(244, 240, 232, .10); }
-  html.glass :is(.card, .pcard, .service, .chip, .badge, .btn--outline) {
-    background: var(--paper-2);
+  html.glass :is(.btn, .a11y-btn, .burger, .snackbar, .chips) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
+  html.glass .btn--outline { background: var(--paper-2); }
+  html.glass .snackbar { background: var(--paper); }
+  html.glass .chips { background: rgba(244, 240, 232, .10); }
+}
+
+@media (prefers-contrast: more) {
+  html.glass .header {
+    background: rgba(250, 248, 243, .96);
+    border-bottom-color: rgba(18, 19, 22, .35);
+  }
+  html.glass .header::after { opacity: 1; }
+  html.glass .nav__link::before { outline: 1px solid rgba(18, 19, 22, .25); }
+  html.glass .btn,
+  html.glass .a11y-btn,
+  html.glass .burger {
+    border: 1.5px solid currentColor;
+  }
+  html.glass .chips { border-color: rgba(255, 255, 255, .6); }
+  html.glass .mobile-menu { border-color: rgba(255, 255, 255, .5); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.glass :is(.card, .pcard, .news-card, .service) { transition: none; }
-  html.glass :is(.card, .pcard, .news-card, .service, .contact-form, .page-hero__card):hover::before { animation: none; }
-  html.glass :is(.card, .pcard, .news-card, .service, .contact-form, .page-hero__card, .hero__card, .btn, .chip, .badge, .a11y-btn):hover::after { animation: none; }
-}
-
-/* ---------- если backdrop-filter не поддерживается ---------- */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html.glass :is(
-    .header, .card, .pcard, .news-card, .service, .contact-form,
-    .page-hero__card, .hero__card, .mobile-menu, .chip, .badge,
-    .a11y-btn, .btn--outline
-  ) {
-    background: var(--paper-2);
-  }
-  html.glass :is(.contact-form, .news-card, .mobile-menu, .card--ink) {
-    background: var(--ink);
-  }
-  html.glass :is(.card, .pcard, .news-card, .service, .contact-form, .page-hero__card, .hero__card)::before {
-    display: none;
-  }
+  html.glass .mobile-menu { transition: visibility .01s; }
+  html.glass .btn:active,
+  html.glass .a11y-btn:active,
+  html.glass .burger:active { transform: none; }
 }
 
 /* ============================================================
-   Мобильные уточнения
+   9. Фолбэк без backdrop-filter
+   ============================================================ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.glass .header { background: var(--paper); }
+  html.glass .mobile-menu { background: var(--ink); }
+  html.glass .btn--outline { background: var(--paper-2); }
+  html.glass .snackbar { background: var(--paper); }
+  html.glass :is(.btn, .a11y-btn, .burger, .chips) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html.glass .header::before { display: none; }
+}
+
+/* ============================================================
+   10. Мелкие экраны
    ============================================================ */
 @media (max-width: 900px) {
-  html.glass {
-    --lg-blur: 24px;
-    --lg-blur-lg: 34px;
-    --lg-radius: 20px;
-    --lg-radius-lg: 24px;
-  }
-  html.glass .mobile-menu {
-    background:
-      radial-gradient(120% 90% at 20% 0%, rgba(74, 80, 96, .55), rgba(255, 255, 255, 0) 58%),
-      linear-gradient(170deg, rgba(34, 37, 44, .90), rgba(18, 19, 22, .94));
-  }
+  html.glass { --lg-blur: 22px; --lg-sheet-radius: 30px; }
+  html.glass .mobile-menu { inset: 0 6px 6px; }
 }
