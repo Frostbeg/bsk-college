@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Студентам — Бузулукский строительный колледж</title>
+  <meta name="description" content="Расписание, СДО Moodle, общежитие, стипендии, библиотека, центр карьеры и студенческая жизнь БСК.">
+  <meta name="theme-color" content="#121316">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Студентам — Бузулукский строительный колледж">
+  <meta property="og:description" content="Расписание, СДО Moodle, общежитие, стипендии, библиотека, центр карьеры и студенческая жизнь БСК.">
+  <meta property="og:image" content="assets/img/students-line.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo.png">
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__contacts">
+      <a href="tel:+73534257537"><span class="material-symbols-outlined">call</span>8 (35342) 5-75-37</a>
+      <a href="mailto:gapoubsk@yandex.ru"><span class="material-symbols-outlined">mail</span>gapoubsk@yandex.ru</a>
+      <span class="topbar__address"><span class="material-symbols-outlined">location_on</span>Бузулук, 1 микрорайон, 28</span>
+    </div>
+    <div class="topbar__actions">
+      <a href="https://do.bsk-bz.ru/" target="_blank" rel="noopener">СДО Moodle <span class="material-symbols-outlined">north_east</span></a>
+      <button class="a11y-btn" id="a11yBtn" type="button" aria-pressed="false">
+        <span class="material-symbols-outlined">visibility</span>
+        <span>Версия для слабовидящих</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+
+    <a class="brand" href="index.html" aria-label="БСК — Бузулукский строительный колледж, на главную">
+      <svg class="brand__cube" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e2d6"/>
+          </linearGradient>
+          <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#e8491d"/>
+          </linearGradient>
+          <linearGradient id="cubeRight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4d6cff"/><stop offset="1" stop-color="#1b3fa0"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 58 18 32 32 6 18Z" fill="url(#cubeTop)" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M6 18 32 32v28L6 46Z" fill="url(#cubeLeft)" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M58 18 32 32v28l26-14Z" fill="url(#cubeRight)" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M20 43V27l7 4v16M37 49V33l7 4v12" fill="none" stroke="#121316" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">БСК</span>
+        <span class="brand__desc">Бузулукский<br>строительный колледж</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="about.html" class="nav__link">Колледж</a>
+      <a href="specialties.html" class="nav__link">Специальности</a>
+      <a href="applicants.html" class="nav__link">Абитуриентам</a>
+      <a href="students.html" class="nav__link is-active">Студентам</a>
+      <a href="students.html#life" class="nav__link">Жизнь</a>
+      <a href="news.html" class="nav__link">Новости</a>
+      <a href="contacts.html" class="nav__link">Контакты</a>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--primary btn--sm" href="applicants.html">
+        <span class="btn__dot" aria-hidden="true"></span>
+        Приём 2026
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+    <a href="about.html"><span>01</span>Колледж</a>
+    <a href="specialties.html"><span>02</span>Специальности</a>
+    <a href="applicants.html"><span>03</span>Абитуриентам</a>
+    <a href="students.html"><span>04</span>Студентам</a>
+    <a href="students.html#life"><span>05</span>Жизнь</a>
+    <a href="news.html"><span>06</span>Новости</a>
+    <a href="contacts.html"><span>07</span>Контакты</a>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--primary btn--block" href="applicants.html">Подать документы</a>
+    <div class="mobile-menu__contacts">
+      <a href="tel:+73534257537">8 (35342) 5-75-37</a>
+      <a href="mailto:gapoubsk@yandex.ru">gapoubsk@yandex.ru</a>
+      <span>Бузулук, 1 микрорайон, 28</span>
+    </div>
+  </div>
+</div>
+<main id="main">
+
+<section class="page-hero">
+  <div class="page-hero__grid-bg" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <div>
+      <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a>
+    <span aria-hidden="true">/</span>
+    
+    <span aria-current="page">Студентам</span>
+  </nav>
+      <h1>Всё для учёбы<br><em>в одном месте</em></h1>
+      <p class="page-hero__lead">Расписание, дистанционные курсы, общежитие, стипендии и библиотека. Плюс студенческий совет, спорт, наука и музей — учёба не заканчивается парой.</p>
+    </div>
+    <aside class="page-hero__card">
+      <span class="badge">Быстрый доступ</span>
+      <h2>Сервисы студента</h2>
+      <ul class="page-hero__list">
+        <li>Расписание <a href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%be%d1%87%d0%bd%d0%be%d0%b5-%d0%be%d1%82%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener">открыть</a></li>
+        <li>СДО Moodle <a href="https://do.bsk-bz.ru/" target="_blank" rel="noopener">перейти</a></li>
+        <li>Заочное отделение <a href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%b7%d0%b0%d0%be%d1%87%d0%bd%d0%be%d0%b5-%d0%be%d1%82%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener">открыть</a></li>
+        <li>Библиотека <a href="https://bsk-bz.ru/%d0%b1%d0%b8%d0%b1%d0%bb%d0%b8%d0%be%d1%82%d0%b5%d0%ba%d0%b0/" target="_blank" rel="noopener">перейти</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+<div class="pagenav"><div class="container pagenav__inner"><a href="about.html">О колледже</a><a href="about.html#history">История</a><a href="specialties.html">Специальности</a><a href="applicants.html">Абитуриентам</a><a href="students.html" class="is-active">Студентам</a><a href="news.html">Новости</a><a href="contacts.html">Контакты</a></div></div>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:36px">
+      <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Сервисы</p>
+      <h2 class="section-title">Учёба и поддержка</h2>
+    </div>
+    <div class="cards3">
+      <a class="card card--ink" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%be%d1%87%d0%bd%d0%be%d0%b5-%d0%be%d1%82%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">calendar_month</span><h3>Расписание занятий</h3><p>Очное и заочное отделения, график учебного процесса и замены.</p><span class="card__link">Открыть <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://do.bsk-bz.ru/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">laptop_mac</span><h3>СДО Moodle</h3><p>Дистанционные курсы, задания и учебные материалы.</p><span class="card__link">Перейти <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%b7%d0%b0%d0%be%d1%87%d0%bd%d0%be%d0%b5-%d0%be%d1%82%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">nightlight</span><h3>Заочное отделение</h3><p>График, сессии и материалы для заочников.</p><span class="card__link">Открыть <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%be%d0%b1%d1%89%d0%b5%d0%b6%d0%b8%d1%82%d0%b8%d1%8f/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">bed</span><h3>Общежития</h3><p>Проживание, правила и порядок предоставления мест.</p><span class="card__link">Подробнее <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f-%d0%be%d0%b1-%d0%be%d1%80%d0%b3%d0%b0%d0%bd%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d0%b8/%d1%81%d1%82%d0%b8%d0%bf%d0%b5%d0%bd%d0%b4%d0%b8%d1%8f-%d0%b8-%d0%b8%d0%bd%d1%8b%d0%b5-%d0%b2%d0%b8%d0%b4%d1%8b-%d0%bc%d0%b0%d1%82%d0%b5%d1%80%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d0%b9-%d0%bf%d0%be/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">payments</span><h3>Стипендии</h3><p>Меры материальной поддержки и порядок назначения.</p><span class="card__link">Подробнее <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d0%b1%d0%b8%d0%b1%d0%bb%d0%b8%d0%be%d1%82%d0%b5%d0%ba%d0%b0/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">local_library</span><h3>Библиотека</h3><p>Каталог, учебники и электронные библиотечные системы.</p><span class="card__link">Перейти <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d1%86%d0%b5%d0%bd%d1%82%d1%80-%d0%ba%d0%b0%d1%80%d1%8c%d0%b5%d1%80%d1%8b/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">work</span><h3>Центр карьеры</h3><p>Вакансии, практика и трудоустройство выпускников.</p><span class="card__link">Перейти <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d0%b0%d0%b2%d1%82%d0%be%d1%88%d0%ba%d0%be%d0%bb%d0%b0/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">directions_car</span><h3>Автошкола</h3><p>Обучение вождению при колледже.</p><span class="card__link">Перейти <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d0%b2%d0%be%d1%81%d0%bf%d0%b8%d1%82%d0%b0%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%be%d1%82%d0%b4%d0%b5%d0%bb/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">volunteer_activism</span><h3>Воспитательный отдел</h3><p>Мероприятия, волонтёрство и работа с родителями.</p><span class="card__link">Перейти <span class="material-symbols-outlined">arrow_outward</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="life">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Жизнь колледжа</p>
+        <h2 class="section-title">Пары — это<br>не всё</h2>
+      </div>
+      <p class="section-lead" style="margin-top:0">Студенческий совет «Импульс», научное общество «Золотое сечение», спортивный клуб «Олимп» и музей «Возрождение».</p>
+    </div>
+
+    <div class="cards2">
+      <a class="card card--orange" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b9-%d1%81%d0%be%d0%b2%d0%b5%d1%82-%d0%b8%d0%bc%d0%bf%d1%83%d0%bb%d1%8c%d1%81/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">campaign</span><h3 style="font-size:1.4rem">Студенческий совет «Импульс»</h3><p>Инициативы, события и представительство студентов.</p><span class="card__link">Подробнее <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card card--ink" href="https://bsk-bz.ru/%d1%81%d0%bd%d0%be-%d0%b7%d0%be%d0%bb%d0%be%d1%82%d0%be%d0%b5-%d1%81%d0%b5%d1%87%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">science</span><h3 style="font-size:1.4rem">СНО «Золотое сечение»</h3><p>Научные проекты, конференции и исследования.</p><span class="card__link">Подробнее <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d1%81%d1%81%d0%ba-%d0%be%d0%bb%d0%b8%d0%bc%d0%bf/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">sports_soccer</span><h3 style="font-size:1.4rem">Спортклуб «Олимп»</h3><p>Волейбол, футбол, ОФП и городские соревнования.</p><span class="card__link">Подробнее <span class="material-symbols-outlined">arrow_outward</span></span></a>
+      <a class="card" href="https://bsk-bz.ru/%d0%bc%d1%83%d0%b7%d0%b5%d0%b9-%d0%b2%d0%be%d0%b7%d1%80%d0%be%d0%b6%d0%b4%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener"><span class="card__icon material-symbols-outlined">museum</span><h3 style="font-size:1.4rem">Музей «Возрождение»</h3><p>История колледжа, экспонаты и экскурсии.</p><span class="card__link">Подробнее <span class="material-symbols-outlined">arrow_outward</span></span></a>
+    </div>
+
+    <div class="schedule-banner" style="margin-top:12px">
+      <div class="schedule-banner__icon material-symbols-outlined">event_note</div>
+      <div class="schedule-banner__text"><strong>Расписание и замены</strong><span>Актуальные изменения публикуются на официальном сайте колледжа.</span></div>
+      <a class="btn btn--ink btn--sm" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%be%d1%87%d0%bd%d0%be%d0%b5-%d0%be%d1%82%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener">Открыть</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container layout">
+    <div class="prose" style="grid-column:1/-1">
+      <h2 style="margin-top:0">Поддержка студентов</h2>
+      <p>В колледже работают психологическая служба, волонтёрское движение и спортивные секции. За помощью и консультацией можно обратиться к куратору группы или в воспитательный отдел.</p>
+      <div class="facts">
+        <li><strong>4</strong><span>направления внеучебной жизни</span></li>
+        <li><strong>2</strong><span>уровня подготовки</span></li>
+        <li><strong>70+</strong><span>лет истории</span></li>
+        <li><strong>1</strong><span>команда</span></li>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="index.html">
+          <svg class="brand__cube" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 4 58 18 32 32 6 18Z" fill="#f5f1e8" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6 18 32 32v28L6 46Z" fill="#ff5a1f" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M58 18 32 32v28l26-14Z" fill="#3b5bdb" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">БСК</span>
+            <span class="brand__desc">Бузулукский<br>строительный колледж</span>
+          </span>
+        </a>
+        <p>Государственное автономное профессиональное образовательное учреждение Оренбургской области.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Разделы">
+        <h2 class="footer__heading">Разделы</h2>
+        <a href="about.html">О колледже</a>
+        <a href="specialties.html">Специальности</a>
+        <a href="applicants.html">Абитуриентам</a>
+        <a href="students.html">Студентам</a>
+        <a href="news.html">Новости</a>
+      </nav>
+      <nav class="footer__nav" aria-label="Полезное">
+        <h2 class="footer__heading">Полезное</h2>
+        <a href="https://bsk-bz.ru/%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f-%d0%be%d0%b1-%d0%be%d1%80%d0%b3%d0%b0%d0%bd%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d0%b8/" target="_blank" rel="noopener">Сведения об организации</a>
+        <a href="https://bsk-bz.ru/%d0%b0%d0%b2%d1%82%d0%be%d1%88%d0%ba%d0%be%d0%bb%d0%b0/" target="_blank" rel="noopener">Автошкола</a>
+        <a href="https://bsk-bz.ru/%d0%b1%d0%b8%d0%b1%d0%bb%d0%b8%d0%be%d1%82%d0%b5%d0%ba%d0%b0/" target="_blank" rel="noopener">Библиотека</a>
+        <a href="https://bsk-bz.ru/%d0%b2%d0%be%d1%81%d0%bf%d0%b8%d1%82%d0%b0%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%be%d1%82%d0%b4%d0%b5%d0%bb/" target="_blank" rel="noopener">Воспитательный отдел</a>
+        <a href="https://bsk-bz.ru/%d1%86%d0%b5%d0%bd%d1%82%d1%80-%d0%ba%d0%b0%d1%80%d1%8c%d0%b5%d1%80%d1%8b/" target="_blank" rel="noopener">Центр карьеры</a>
+      </nav>
+      <div class="footer__contacts">
+        <h2 class="footer__heading">Контакты</h2>
+        <a href="tel:+73534257537">8 (35342) 5-75-37</a>
+        <a href="mailto:gapoubsk@yandex.ru">gapoubsk@yandex.ru</a>
+        <p>461040, г. Бузулук, 1 микрорайон, д. 28</p>
+        <div class="footer__social">
+          <a href="https://vk.com/" target="_blank" rel="noopener" aria-label="VK — ВКонтакте">VK</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="TG — Telegram">TG</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__wordmark" aria-hidden="true">БСК<span>1952</span></div>
+
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> ГАПОУ «Бузулукский строительный колледж»</p>
+      <p class="footer__disclaimer">Демонстрационный концепт редизайна. Не является официальным сайтом.</p>
+      <div class="footer__bottom-links">
+        <a href="#top">Наверх <span class="material-symbols-outlined">arrow_upward</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
