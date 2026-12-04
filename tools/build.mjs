@@ -192,7 +192,22 @@ function document({ title, description, body, active, image = "assets/img/weldin
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,-50..200&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo.png">
   <script>document.documentElement.classList.remove('no-js');</script>
+  <script>
+    /* Apple Liquid Glass: включаем только на iPhone / iPad / Mac */
+    (function () {
+      var d = document.documentElement;
+      var ua = navigator.userAgent || "";
+      var platform = navigator.platform || "";
+      var apple = /iPhone|iPad|iPod|Macintosh|Mac OS X/.test(ua) ||
+        (platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var supports = window.CSS && CSS.supports &&
+        (CSS.supports("backdrop-filter", "blur(1px)") ||
+         CSS.supports("-webkit-backdrop-filter", "blur(1px)"));
+      if (apple && supports) d.classList.add("glass");
+    })();
+  </script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/liquid-glass.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Перейти к содержимому</a>

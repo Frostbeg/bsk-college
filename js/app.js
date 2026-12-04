@@ -218,6 +218,37 @@
     }, { once: true });
   });
 
+  /* ---------- Apple Liquid Glass: блик под курсором ---------- */
+  if (doc.documentElement.classList.contains("glass")) {
+    var glassSelector = ".card, .pcard, .news-card, .service, .contact-form, " +
+      ".page-hero__card, .hero__card, .btn, .chip, .badge, .a11y-btn, .mobile-menu";
+    var activeGlass = null;
+
+    function resetGlass() {
+      if (!activeGlass) return;
+      activeGlass.style.removeProperty("--lg-gx");
+      activeGlass.style.removeProperty("--lg-gy");
+      activeGlass = null;
+    }
+
+    doc.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var el = e.target && e.target.closest ? e.target.closest(glassSelector) : null;
+      if (el !== activeGlass) {
+        resetGlass();
+        activeGlass = el;
+      }
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      el.style.setProperty("--lg-gx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      el.style.setProperty("--lg-gy", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    }, { passive: true });
+
+    doc.addEventListener("pointerleave", resetGlass);
+    window.addEventListener("blur", resetGlass);
+  }
+
   /* ---------- current year ---------- */
   doc.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());

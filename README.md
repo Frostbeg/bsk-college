@@ -25,6 +25,9 @@
 
 - Чистый HTML/CSS/JS без сборщика и фреймворков.
 - `css/styles.css` — дизайн-система и адаптив.
+- `css/liquid-glass.css` — слой Apple Liquid Glass: включается только на iPhone, iPad и Mac
+  (класс `glass` на `<html>`), матовое стекло с размытием, подсветкой кромок и бликом,
+  следящим за курсором. Учитывает `prefers-reduced-transparency`.
 - `js/app.js` — меню, скролл-прогресс, reveal-анимации, счётчики, фильтр специальностей,
   режим для слабовидящих, валидация демо-формы.
 - Шрифты Google Fonts (Golos Text, Unbounded, Material Symbols), изображения — локальные.
