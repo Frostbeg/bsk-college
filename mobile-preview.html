@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>БСК · Мобильный предпросмотр</title>
+<meta name="description" content="Мобильный предпросмотр концепта сайта Бузулукского строительного колледжа.">
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#24262b;display:grid;place-items:center;height:100dvh}
+iframe{border:none;border-radius:32px;width:min(100%,390px);height:min(100%,844px);box-shadow:0 0 0 5px #060708,0 14px 70px #0008}
+@media(max-width:420px){iframe{border-radius:0;box-shadow:none;height:100%}}
+</style>
+<iframe title="Мобильная версия БСК"></iframe>
+<script>document.querySelector('iframe').src = location.search === '?apple' ? 'preview.html?apple' : 'preview.html';</script>
+</html>
