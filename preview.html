@@ -10,21 +10,50 @@ const previewApple = location.hostname === '127.0.0.1' && location.search === '?
 if (previewApple || /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) || navigator.platform === 'MacIntel')
   document.documentElement.classList.add('apple');
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,-50..200&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/img/bsk.svg">
 <style>
+body{background:#111215;color:#faf8f1;line-height:normal}
+.section--paper,.section--sand,.band{color:var(--ink);line-height:1.55}
+.section--ink,.footer{line-height:1.55}
+.band__text{min-width:0;max-width:100%}
+.band h2{font-size:min(4vw,3.2rem);overflow-wrap:anywhere}
+@media(max-width:1000px){
+ .band__inner{flex-direction:column;align-items:flex-start}
+ .band h2{font-size:min(5.9vw,3rem)}
+}
+html:not(.apple){--orange:var(--hot);--orange-2:#305699;--sand:#e3e9f2;--paper:#f5f6f8;--paper-2:#fff;--muted:#4d5765}
+html:not(.apple) .btn{border-radius:7px}
+html.apple .btn{border-radius:40px;box-shadow:inset 0 1px 1px #fff6,0 6px 18px #0001}
+html.apple .btn--primary{background:linear-gradient(170deg,#ff8954,#ff6026 60%);color:var(--ink)}
+.section .container,.footer .container,.band .container{max-width:calc(1280px + 2 * var(--pad))}
+.footer .brand img{width:54px;height:54px}
+.section[id]{scroll-margin-top:58px}
+dialog.glass{padding:20px 26px;max-height:88svh;color:white;overscroll-behavior:contain}
+dialog a:hover{color:var(--hot)}
+dialog .a11y-btn{margin-top:12px}
+body:has(dialog[open]){overflow:hidden}
+#programs .pill{margin-top:30px}
+@media(max-width:760px){
+ .footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ .snackbar{bottom:calc(102px + env(safe-area-inset-bottom))}
+ .section[id]{scroll-margin-top:0}
+ html{scroll-padding-bottom:94px}
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;--hot:#ff6026;--pad:5vw;background:#111215;color:#faf8f1;font:16px 'Golos Text',Arial,sans-serif}
 body,h1,h2,p{margin:0}
 button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid #ff9e61;outline-offset:3px}
-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+:where(header,nav,#home) svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .row,header,nav,.actions,.controls,.filters,summary{display:flex;align-items:center}
 header,.row{justify-content:space-between}
 header{position:absolute;top:0;inset-inline:var(--pad);padding:26px 0;z-index:2;border-bottom:1px solid #ffffff36}
-.brand{display:flex;align-items:center;gap:10px;font:700 26px Unbounded,sans-serif;letter-spacing:-1px}
+header .brand{display:flex;align-items:center;gap:10px;font:700 26px Unbounded,sans-serif;letter-spacing:-1px}
 .brand img{width:56px;height:56px;animation:appear .7s both}
 .glass,dialog{background:linear-gradient(160deg,#fff2,#fff0 56%),#1b1c21a8;backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border:1px solid #ffffff42;border-radius:60px;box-shadow:inset 0 1px 0 #ffffff40,0 8px 24px #0002}
-nav{position:fixed;top:26px;left:50%;transform:translateX(-50%);padding:5px;z-index:5}
+nav{position:fixed;top:26px;left:50%;transform:translateX(-50%);padding:5px;z-index:100}
 nav>*:not(i){display:flex;align-items:center;justify-content:center;gap:7px;width:128px;height:44px;font-size:14px;font-weight:500;position:relative;border-radius:40px;transition:transform .35s}
 nav svg{width:18px}
 nav i,.filters i{position:absolute;left:0;top:0;pointer-events:none;border-radius:40px;background:linear-gradient(175deg,#ffffff47,#ffffff0a 50%,#ffffff25);box-shadow:inset 0 1px 1px #fff9,inset 1px -1px 2px #64ddff8c,inset -1px 0 2px #ff957fbc,inset 0 -4px 6px #08090a50,0 4px 9px #0003;transition:transform .42s cubic-bezier(.2,.85,.23,1.1),width .32s}
@@ -43,7 +72,7 @@ nav :active,.filters button:active{scale:.95}
 .label,.counter,.code{font:500 12px/1.5 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
 .label{display:flex;gap:12px;align-items:center}
 .label:before{content:"";background:var(--hot);width:30px;height:3px;flex:none}
-h1,h2{font:600 clamp(64px,7.7vw,134px)/.98 Unbounded,Arial,sans-serif;letter-spacing:-.056em;text-transform:uppercase;margin:26px 0}
+h1,#programs h2{font:600 clamp(64px,7.7vw,134px)/.98 Unbounded,Arial,sans-serif;letter-spacing:-.056em;text-transform:uppercase;margin:26px 0}
 em,.code{font-style:normal;color:var(--hot)}
 .intro p{max-width:470px;font-size:clamp(17px,1.38vw,22px);line-height:1.5;color:#eee}
 .actions{gap:12px;margin-top:32px}
@@ -56,8 +85,8 @@ em,.code{font-style:normal;color:var(--hot)}
 .counter{display:flex;align-items:center;gap:14px}
 .track{width:112px;height:2px;background:#fff4}
 .track b{display:block;width:33.333%;height:100%;background:var(--hot);transition:transform .35s}
-#programs,#apply{padding:128px var(--pad) 90px}
-h2{font-size:clamp(36px,4.8vw,88px);line-height:1.08}
+#programs{padding:128px max(var(--pad),calc(50% - 640px)) 90px}
+#programs h2{font-size:clamp(36px,4.8vw,88px);line-height:1.08}
 .filters{position:relative;display:inline-flex;flex-wrap:wrap;padding:6px;max-width:100%;margin:14px 0 32px;border-radius:29px}
 .filters button{position:relative;font-size:14px;min-height:44px;padding:0 18px;border-radius:40px;transition:transform .3s}
 .filters [aria-pressed=true]{color:#ffad81;text-shadow:none}
@@ -69,15 +98,13 @@ details[open] summary:after{content:"−"}
 summary:hover{color:#ffad81}
 details p{line-height:1.6;margin-bottom:20px;max-width:640px;color:#ccc}
 details a{display:inline-block;border-bottom:1px solid var(--hot);margin-bottom:30px}
-#apply{background:#f3f0e8;color:#121316;min-height:75svh}
-#apply p{line-height:1.6;margin-bottom:26px}
 dialog{color:white;border-radius:30px;width:min(420px,92vw);padding:24px}
 dialog::backdrop{background:#0009}
 dialog a{display:block;padding:16px 0;border-top:1px solid #fff3;font-size:20px}
 .close{font-size:32px}
 @media(max-width:950px){.phone span{display:none}.phone svg{width:24px;height:24px}}
 @media(max-width:760px){
- header{padding:16px 0}.brand{font-size:22px}.brand img{width:44px;height:44px}.phone span{display:block}
+ header{padding:16px 0}header .brand{font-size:22px}.brand img{width:44px;height:44px}.phone span{display:block}
  nav{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));width:min(94vw,410px)}
  nav>*:not(i){width:25%;flex-direction:column;height:54px;gap:3px;font-size:11px}nav svg{width:21px}
  #home{padding:110px var(--pad) 114px;min-height:max(710px,100svh)}
@@ -85,12 +112,12 @@ dialog a{display:block;padding:16px 0;border-top:1px solid #fff3;font-size:20px}
  #home:before{background:linear-gradient(#080a10cc,transparent 18%,#0b0c1099 34%,#101115 63%),linear-gradient(90deg,#090a1177,transparent)}
  #home:after{background-size:15vw 15vw;opacity:.55}
  .intro{margin:auto 0 0}.intro p{font-size:16px;max-width:370px}
- h1{font-size:10.55vw;margin:18px 0}h2{font-size:7.6vw}
+ h1{font-size:10.55vw;margin:18px 0}#programs h2{font-size:7.6vw}
  .label{font-size:10px;letter-spacing:.055em;max-width:320px}
  .actions{gap:8px;margin-top:22px}.pill{min-height:49px;font-size:clamp(12px,3.5vw,15px);padding:0 12px;gap:6px}
  .intro .primary{flex:1}.intro .primary svg{width:17px}
  .foot{margin-top:26px;padding-top:14px}.track{width:60px}.foot .label{display:none}
- #programs,#apply{padding:68px var(--pad) 116px}.filters{display:grid;grid-template-columns:auto 1.4fr 1fr}
+ #programs{padding:68px var(--pad) 80px}.filters{display:grid;grid-template-columns:auto 1.4fr 1fr}
  .filters button{font-size:clamp(11px,3.1vw,14px);padding:0 4px}.code{font-size:10px}
  summary{font-size:clamp(13px,3.6vw,18px);overflow-wrap:anywhere}.actions{flex-wrap:wrap}
 }
@@ -100,7 +127,6 @@ html:not(.apple) .pill{border-radius:7px;box-shadow:none}
 html:not(.apple){--hot:#8fbaff}
 html:not(.apple) .primary{background:var(--hot)}
 html:not(.apple) .primary:hover{background:#b2d1ff}
-html:not(.apple) #apply .label:before{background:#385da2}
 html:not(.apple) .counter b{background:#f47cae}
 html:not(.apple) summary:hover{color:#b2d1ff}
 html:not(.apple) :is(nav,.filters).glass{background:#f6f3ec;color:#202125;border:0;padding:5px;box-shadow:0 6px 26px #0003}
@@ -118,7 +144,7 @@ html:not(.apple) .controls button:hover{background:#35373c}
 }
 @media(min-width:761px) and (max-width:950px){
  nav{left:54%}nav>*:not(i){width:116px;font-size:13px}
- .brand{font-size:22px}.brand img{width:44px;height:44px}
+ header .brand{font-size:22px}.brand img{width:44px;height:44px}
 }
 @media(max-width:760px){html:not(.apple) nav.glass{border:1px solid #ccc8be}}
 .code{white-space:nowrap;flex:none}
@@ -135,6 +161,8 @@ html:not(.apple) .controls button:hover{background:#35373c}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass,dialog{background:#22242a;backdrop-filter:none}}
 </style>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
 <header>
  <a class="brand" href="#home"><img src="assets/img/bsk.svg" alt="">БСК</a>
  <a class="phone" href="tel:+73534257537" aria-label="Позвонить в колледж"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4C12 24 0 12 4 3Z"/></svg><span>8 (35342) 5-75-37</span></a>
@@ -147,9 +175,12 @@ html:not(.apple) .controls button:hover{background:#35373c}
  <button aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg>Ещё</button>
 </nav>
 <dialog class="glass"><div class="row"><b>БСК</b><button class="close" aria-label="Закрыть">×</button></div>
- <a href="about.html">О колледже</a><a href="specialties.html">Все специальности</a><a href="students.html">Студентам</a><a href="news.html">Новости</a><a href="contacts.html">Контакты</a>
+ <a href="#about">О колледже</a><a href="#programs">Специальности</a><a href="#apply">Абитуриентам</a>
+ <a href="#students">Студентам</a><a href="#life">Жизнь колледжа</a><a href="#news">Новости</a><a href="#contacts">Контакты</a>
+ <a href="https://do.bsk-bz.ru/">СДО Moodle ↗</a>
+ <button class="a11y-btn" id="a11yBtn" aria-pressed="false">Версия для слабовидящих</button>
 </dialog>
-<main>
+<main id="main">
  <section id="home">
   <img class="scene" src="assets/img/workshop-2.jpg" alt="Студенты в мастерской колледжа">
   <div class="intro">
@@ -166,21 +197,482 @@ html:not(.apple) .controls button:hover{background:#35373c}
    </div>
   </div>
  </section>
+ <!-- college:start -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Строительство и эксплуатация зданий</span><i>✳</i>
+    <span>Нефть и газ</span><i>✳</i>
+    <span>Правоохранительная деятельность</span><i>✳</i>
+    <span>Повар, кондитер</span><i>✳</i>
+    <span>Машинист локомотива</span><i>✳</i>
+    <span>Профессионалитет</span><i>✳</i>
+    <span>Строительство и эксплуатация зданий</span><i>✳</i>
+    <span>Нефть и газ</span><i>✳</i>
+    <span>Правоохранительная деятельность</span><i>✳</i>
+    <span>Повар, кондитер</span><i>✳</i>
+    <span>Машинист локомотива</span><i>✳</i>
+    <span>Профессионалитет</span><i>✳</i>
+  </div>
+</div>
+
+<!-- ======================= ABOUT ======================= -->
+<section class="section section--paper" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>01 / О колледже</p>
+      <h2 class="section-title">Из мастерской —<br>в профессию</h2>
+      <p class="section-lead">Крупнейшая образовательная организация западного Оренбуржья. С 1952 года здесь учат не «по учебнику», а на станках, полигонах и стройплощадках.</p>
+    </div>
+
+    <div class="about">
+      <div class="about__media reveal">
+        <img src="assets/img/welding-1.jpg" alt="Занятие в слесарной мастерской колледжа" loading="lazy">
+        <div class="about__stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="circlePath" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+            <text><textPath href="#circlePath">ОСНОВАНО В 1952 · БУЗУЛУК · </textPath></text>
+          </svg>
+          <span class="material-symbols-outlined">engineering</span>
+        </div>
+      </div>
+
+      <div class="about__body reveal">
+        <p class="about__drop">Бузулукский строительный техникум открылся в 1952 году. В 1965-м он переехал в Бузулук, а в 1969-м получил здание в 1 микрорайоне, где колледж работает до сих пор.</p>
+        <p>Сегодня ГАПОУ «БСК» — это два уровня подготовки: квалифицированные рабочие и специалисты среднего звена. В 2016 году колледж стал стартовой площадкой регионального чемпионата рабочих профессий, а сегодня развивает направления «Профессионалитет» и ТОП-50.</p>
+
+        <figure class="quote">
+          <img class="quote__photo" src="assets/img/director.jpg" alt="Николай Иванович Горько, директор колледжа" loading="lazy">
+          <div>
+            <blockquote>«Наша задача — выпустить не просто студента с дипломом, а специалиста, которого ждут на производстве».</blockquote>
+            <figcaption><strong>Николай Горько</strong><span>директор колледжа</span></figcaption>
+          </div>
+        </figure>
+
+        <div class="about__links">
+          <a class="link-arrow" href="https://bsk-bz.ru/%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f-%d0%be%d0%b1-%d0%be%d1%80%d0%b3%d0%b0%d0%bd%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d0%b8/%d0%be%d1%81%d0%bd%d0%be%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f/" target="_blank" rel="noopener">Основные сведения <span class="material-symbols-outlined">arrow_outward</span></a>
+          <a class="link-arrow" href="https://bsk-bz.ru/%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f-%d0%be%d0%b1-%d0%be%d1%80%d0%b3%d0%b0%d0%bd%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d0%b8/%d1%80%d1%83%d0%ba%d0%be%d0%b2%d0%be%d0%b4%d1%81%d1%82%d0%b2%d0%be-%d0%bf%d0%b5%d0%b4%d0%b0%d0%b3%d0%be%d0%b3%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b9-%d1%81%d0%be%d1%81%d1%82%d0%b0%d0%b2/" target="_blank" rel="noopener">Руководство и педагоги <span class="material-symbols-outlined">arrow_outward</span></a>
+        </div>
+      </div>
+    </div>
+
+    <ul class="stats reveal">
+      <li><span class="stats__num" data-count="1790">1790</span><span class="stats__label">студентов очного<br>отделения</span></li>
+      <li><span class="stats__num" data-count="97">97</span><span class="stats__label">преподавателей,<br>из них 84 — высшей и первой категории</span></li>
+      <li><span class="stats__num" data-count="11">11</span><span class="stats__label">программ подготовки<br>для реального сектора</span></li>
+      <li><span class="stats__num" data-count="70" data-suffix="+">70+</span><span class="stats__label">лет истории<br>и традиций</span></li>
+    </ul>
+  </div>
+</section>
+<!-- college:end -->
  <section id="programs">
-  <div class="label">11 программ</div><h2>Выбери своё<br><em>направление</em></h2>
+  <div class="label">02 / Специальности</div><h2>Выбери своё<br><em>направление</em></h2>
   <div class="filters glass" role="group" aria-label="Направление"><i></i></div>
-  <div id="list"><a href="specialties.html">Открыть каталог специальностей ↗</a></div>
+  <div id="list"></div>
+  <a href="specialties.html" class="pill glass">Все 11 программ →</a>
  </section>
- <section id="apply">
-  <div class="label">Абитуриентам</div><h2>Приёмная<br>комиссия</h2>
-  <p>Бузулук, 1 микрорайон, 28<br>Пн–Пт: 8:00–17:00 · Сб: 9:00–14:00</p>
-  <div class="actions"><a class="pill primary" href="applicants.html">Порядок поступления ↗</a><a class="pill" href="tel:+73534257537">8 (35342) 5-75-37</a></div>
- </section>
+ <!-- sections:start -->
+<section class="section section--paper" id="apply">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>03 / Абитуриентам 2026</p>
+      <h2 class="section-title">Четыре шага<br>до профессии</h2>
+    </div>
+
+    <div class="admission">
+      <ol class="steps reveal">
+        <li class="step">
+          <span class="step__num">01</span>
+          <div><h3>Выберите направление</h3><p>Посмотрите 11 программ и определитесь с профессией. Поможем на дне открытых дверей.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__num">02</span>
+          <div><h3>Соберите документы</h3><p>Паспорт, аттестат, 4 фото 3×4, медицинская справка 086/у, СНИЛС и полис.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__num">03</span>
+          <div><h3>Подайте заявление</h3><p>В приёмную комиссию по адресу: 1 микрорайон, 28. Телефон: 8 (35342) 5-75-37.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__num">04</span>
+          <div><h3>Дождитесь зачисления</h3><p>Следите за списками и сроками на сайте. Приглашение на учёбу придёт после зачисления.</p></div>
+        </li>
+      </ol>
+
+      <aside class="admission__card reveal">
+        <div class="admission__card-head">
+          <span class="badge badge--orange">Приём 2026–2027</span>
+          <span class="material-symbols-outlined">school</span>
+        </div>
+        <h3>Приёмная комиссия</h3>
+        <ul class="admission__list">
+          <li><span class="material-symbols-outlined">call</span><a href="tel:+73534257537">8 (35342) 5-75-37</a></li>
+          <li><span class="material-symbols-outlined">mail</span><a href="mailto:gapoubsk@yandex.ru">gapoubsk@yandex.ru</a></li>
+          <li><span class="material-symbols-outlined">schedule</span>Пн–Пт: 8:00–17:00, Сб: 9:00–14:00</li>
+          <li><span class="material-symbols-outlined">location_on</span>г. Бузулук, 1 микрорайон, д. 28</li>
+        </ul>
+        <div class="admission__actions">
+          <a class="btn btn--ink btn--block" href="https://bsk-bz.ru/%d0%bf%d1%80%d0%b8%d0%b5%d0%bc%d0%bd%d0%b0%d1%8f-%d0%ba%d0%be%d0%bc%d0%b8%d1%81%d1%81%d0%b8%d1%8f/" target="_blank" rel="noopener">Страница приёма <span class="material-symbols-outlined">arrow_outward</span></a>
+          <a class="btn btn--outline btn--block" href="#contacts">Задать вопрос</a>
+        </div>
+        <p class="admission__hint"><span class="material-symbols-outlined">info</span> Точные сроки и правила приёма уточняйте в приёмной комиссии.</p>
+      </aside>
+    </div>
+
+    <div class="openday reveal">
+      <div class="openday__text">
+        <span class="badge">День открытых дверей</span>
+        <h3>Приходите посмотреть<br>на колледж изнутри</h3>
+        <p>Экскурсии по мастерским, знакомство с преподавателями и ответы на вопросы о поступлении.</p>
+      </div>
+      <a class="btn btn--primary btn--lg" href="https://bsk-bz.ru/%d0%b0%d0%b1%d0%b8%d1%82%d1%83%d1%80%d0%b8%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%b4%d0%b5%d0%bd%d1%8c-%d0%be%d1%82%d0%ba%d1%80%d1%8b%d1%82%d1%8b%d1%85-%d0%b4%d0%b2%d0%b5%d1%80%d0%b5%d0%b9/" target="_blank" rel="noopener">Даты и запись <span class="material-symbols-outlined">arrow_outward</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= STUDENTS ======================= -->
+<section class="section section--sand" id="students">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>04 / Студентам</p>
+        <h2 class="section-title">Всё для учёбы<br>в одном месте</h2>
+      </div>
+      <a class="link-arrow" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/" target="_blank" rel="noopener">Раздел «Студентам» <span class="material-symbols-outlined">arrow_outward</span></a>
+    </div>
+
+    <div class="services">
+      <a class="service service--wide reveal" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%be%d1%87%d0%bd%d0%be%d0%b5-%d0%be%d1%82%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener">
+        <span class="service__icon material-symbols-outlined">calendar_month</span>
+        <span class="service__title">Расписание занятий</span>
+        <span class="service__text">Очное и заочное отделения, график учебного процесса</span>
+        <span class="service__arrow material-symbols-outlined">arrow_outward</span>
+      </a>
+      <a class="service reveal" href="https://do.bsk-bz.ru/" target="_blank" rel="noopener">
+        <span class="service__icon material-symbols-outlined">laptop_mac</span>
+        <span class="service__title">СДО Moodle</span>
+        <span class="service__text">Дистанционные курсы</span>
+        <span class="service__arrow material-symbols-outlined">arrow_outward</span>
+      </a>
+      <a class="service reveal" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%b7%d0%b0%d0%be%d1%87%d0%bd%d0%be%d0%b5-%d0%be%d1%82%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener">
+        <span class="service__icon material-symbols-outlined">nightlight</span>
+        <span class="service__title">Заочное отделение</span>
+        <span class="service__text">График и материалы</span>
+        <span class="service__arrow material-symbols-outlined">arrow_outward</span>
+      </a>
+      <a class="service reveal" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%be%d0%b1%d1%89%d0%b5%d0%b6%d0%b8%d1%82%d0%b8%d1%8f/" target="_blank" rel="noopener">
+        <span class="service__icon material-symbols-outlined">bed</span>
+        <span class="service__title">Общежития</span>
+        <span class="service__text">Проживание и правила</span>
+        <span class="service__arrow material-symbols-outlined">arrow_outward</span>
+      </a>
+      <a class="service reveal" href="https://bsk-bz.ru/%d0%b1%d0%b8%d0%b1%d0%bb%d0%b8%d0%be%d1%82%d0%b5%d0%ba%d0%b0/" target="_blank" rel="noopener">
+        <span class="service__icon material-symbols-outlined">local_library</span>
+        <span class="service__title">Библиотека</span>
+        <span class="service__text">Каталог и ЭБС</span>
+        <span class="service__arrow material-symbols-outlined">arrow_outward</span>
+      </a>
+      <a class="service reveal" href="https://bsk-bz.ru/%d1%86%d0%b5%d0%bd%d1%82%d1%80-%d0%ba%d0%b0%d1%80%d1%8c%d0%b5%d1%80%d1%8b/" target="_blank" rel="noopener">
+        <span class="service__icon material-symbols-outlined">work</span>
+        <span class="service__title">Центр карьеры</span>
+        <span class="service__text">Вакансии и практика</span>
+        <span class="service__arrow material-symbols-outlined">arrow_outward</span>
+      </a>
+      <a class="service reveal" href="https://bsk-bz.ru/%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f-%d0%be%d0%b1-%d0%be%d1%80%d0%b3%d0%b0%d0%bd%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d0%b8/%d1%81%d1%82%d0%b8%d0%bf%d0%b5%d0%bd%d0%b4%d0%b8%d1%8f-%d0%b8-%d0%b8%d0%bd%d1%8b%d0%b5-%d0%b2%d0%b8%d0%b4%d1%8b-%d0%bc%d0%b0%d1%82%d0%b5%d1%80%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d0%b9-%d0%bf%d0%be/" target="_blank" rel="noopener">
+        <span class="service__icon material-symbols-outlined">payments</span>
+        <span class="service__title">Стипендии</span>
+        <span class="service__text">Меры поддержки</span>
+        <span class="service__arrow material-symbols-outlined">arrow_outward</span>
+      </a>
+      <a class="service reveal" href="https://bsk-bz.ru/%d0%b0%d0%b2%d1%82%d0%be%d1%88%d0%ba%d0%be%d0%bb%d0%b0/" target="_blank" rel="noopener">
+        <span class="service__icon material-symbols-outlined">directions_car</span>
+        <span class="service__title">Автошкола</span>
+        <span class="service__text">Обучение вождению</span>
+        <span class="service__arrow material-symbols-outlined">arrow_outward</span>
+      </a>
+    </div>
+
+    <div class="schedule-banner reveal">
+      <div class="schedule-banner__icon material-symbols-outlined">event_note</div>
+      <div class="schedule-banner__text">
+        <strong>Не забудьте проверить расписание</strong>
+        <span>Актуальные изменения и замены публикуются на официальном сайте.</span>
+      </div>
+      <a class="btn btn--ink btn--sm" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82%d0%b0%d0%bc/%d0%be%d1%87%d0%bd%d0%be%d0%b5-%d0%be%d1%82%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener">Открыть</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LIFE ======================= -->
+<section class="section section--paper" id="life">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>05 / Жизнь колледжа</p>
+      <h2 class="section-title">Учёба — это<br>не только пары</h2>
+      <p class="section-lead">Студенческий совет, спорт, наука, музей и волонтёрство. Здесь есть место и для инициативы, и для поддержки.</p>
+    </div>
+
+    <div class="life">
+      <a class="life__tile life__tile--photo life__tile--tall reveal" href="https://bsk-bz.ru/%d0%b2%d0%be%d1%81%d0%bf%d0%b8%d1%82%d0%b0%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%be%d1%82%d0%b4%d0%b5%d0%bb/" target="_blank" rel="noopener">
+        <img src="assets/img/students-line.jpg" alt="Творческий коллектив колледжа" loading="lazy">
+        <span class="life__overlay">
+          <span class="badge badge--light">Творчество</span>
+          <strong>Хор и творческие коллективы</strong>
+        </span>
+      </a>
+      <div class="life__stack">
+        <a class="life__tile life__tile--orange reveal" href="https://bsk-bz.ru/%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b9-%d1%81%d0%be%d0%b2%d0%b5%d1%82-%d0%b8%d0%bc%d0%bf%d1%83%d0%bb%d1%8c%d1%81/" target="_blank" rel="noopener">
+          <span class="material-symbols-outlined">campaign</span>
+          <strong>Студенческий совет<br>«Импульс»</strong>
+          <span class="life__link">Инициативы и мероприятия <span class="material-symbols-outlined">arrow_outward</span></span>
+        </a>
+        <a class="life__tile life__tile--blue reveal" href="https://bsk-bz.ru/%d1%81%d0%bd%d0%be-%d0%b7%d0%be%d0%bb%d0%be%d1%82%d0%be%d0%b5-%d1%81%d0%b5%d1%87%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener">
+          <span class="material-symbols-outlined">science</span>
+          <strong>СНО «Золотое<br>сечение»</strong>
+          <span class="life__link">Наука и проекты <span class="material-symbols-outlined">arrow_outward</span></span>
+        </a>
+      </div>
+      <div class="life__stack">
+        <a class="life__tile life__tile--photo reveal" href="https://bsk-bz.ru/%d1%81%d1%81%d0%ba-%d0%be%d0%bb%d0%b8%d0%bc%d0%bf/" target="_blank" rel="noopener">
+          <img src="assets/img/event-stage.jpg" alt="Праздничное мероприятие в актовом зале колледжа" loading="lazy">
+          <span class="life__overlay"><span class="badge badge--light">Спорт и события</span><strong>ССК «Олимп»</strong></span>
+        </a>
+        <a class="life__tile life__tile--dark reveal" href="https://bsk-bz.ru/%d0%bc%d1%83%d0%b7%d0%b5%d0%b9-%d0%b2%d0%be%d0%b7%d1%80%d0%be%d0%b6%d0%b4%d0%b5%d0%bd%d0%b8%d0%b5/" target="_blank" rel="noopener">
+          <span class="material-symbols-outlined">museum</span>
+          <strong>Музей<br>«Возрождение»</strong>
+          <span class="life__link">История колледжа <span class="material-symbols-outlined">arrow_outward</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="life__strip reveal">
+      <div class="life__strip-item">
+        <span class="material-symbols-outlined">volunteer_activism</span>
+        <div><strong>Волонтёрское движение</strong><span>Городские акции и помощь</span></div>
+      </div>
+      <div class="life__strip-item">
+        <span class="material-symbols-outlined">psychology</span>
+        <div><strong>Психологическая служба</strong><span>Поддержка студентов</span></div>
+      </div>
+      <div class="life__strip-item">
+        <span class="material-symbols-outlined">diversity_3</span>
+        <div><strong>Работа с родителями</strong><span>Встречи и консультации</span></div>
+      </div>
+      <div class="life__strip-item">
+        <span class="material-symbols-outlined">sports_soccer</span>
+        <div><strong>Спортивные секции</strong><span>Волейбол, футбол, ОФП</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= NEWS ======================= -->
+<section class="section section--ink" id="news">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__line" aria-hidden="true"></span>06 / Новости</p>
+        <h2 class="section-title section-title--light">Что происходит<br>в колледже</h2>
+      </div>
+      <a class="btn btn--ghost" href="https://bsk-bz.ru/category/%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8/" target="_blank" rel="noopener">Архив новостей <span class="material-symbols-outlined">arrow_outward</span></a>
+    </div>
+
+    <div class="news">
+      <a class="news-card news-card--lead reveal" href="https://bsk-bz.ru/1-%d0%b8%d1%8e%d0%bb%d1%8f-2024-%d0%b3%d0%be%d0%b4%d0%b0-%d1%81-10-00-%d0%b4%d0%be-17-00%d1%87-%d0%b4%d0%b8%d1%80%d0%b5%d0%ba%d1%82%d0%be%d1%80-%d0%ba%d0%be%d0%bb%d0%bb%d0%b5%d0%b4%d0%b6%d0%b0-%d0%b3/" target="_blank" rel="noopener">
+        <div class="news-card__media">
+          <img src="assets/img/news-3.jpg" alt="Личный приём граждан директором колледжа" loading="lazy">
+          <span class="news-card__tag">Официально</span>
+        </div>
+        <div class="news-card__body">
+          <time datetime="2026-11-20">20 ноября 2026</time>
+          <h3>Личный приём граждан по вопросам противодействия коррупции</h3>
+          <p>2 декабря 2026 года с 10:00 до 17:00 директор колледжа Николай Иванович Горько проведёт личный приём граждан.</p>
+          <span class="news-card__more">Подробнее <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <a class="news-card reveal" href="https://bsk-bz.ru/%f0%9f%8c%9f-%d0%b2%d0%bf%d0%b5%d1%80%d1%91%d0%b4-%d0%ba-%d0%bd%d0%be%d0%b2%d1%8b%d0%bc-%d0%b4%d0%be%d1%81%d1%82%d0%b8%d0%b6%d0%b5%d0%bd%d0%b8%d1%8f%d0%bc-%d1%81%d1%82%d1%83%d0%b4%d0%b5%d0%bd%d1%82/" target="_blank" rel="noopener">
+        <div class="news-card__media">
+          <img src="assets/img/news-1.jpg" alt="Студенты получили свидетельства о профессии" loading="lazy">
+          <span class="news-card__tag">Достижения</span>
+        </div>
+        <div class="news-card__body">
+          <time datetime="2026-11-16">16 ноября 2026</time>
+          <h3>Вперёд, к новым достижениям: студенты получили профессии</h3>
+          <span class="news-card__more">Читать <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <a class="news-card reveal" href="https://bsk-bz.ru/%d0%bc%d1%83%d0%b7%d1%8b%d0%ba%d0%b0%d0%bb%d1%8c%d0%bd%d0%b0%d1%8f-%d0%bf%d0%bb%d0%be%d1%89%d0%b0%d0%b4%d0%ba%d0%b0-%d0%b5%d0%b4%d0%b8%d0%bd%d1%81%d1%82%d0%b2%d0%be-%d0%b2-%d0%bc%d1%83%d0%b7/" target="_blank" rel="noopener">
+        <div class="news-card__media">
+          <img src="assets/img/news-2.jpg" alt="Музыкальная площадка «Единство в музыке»" loading="lazy">
+          <span class="news-card__tag">Культура</span>
+        </div>
+        <div class="news-card__body">
+          <time datetime="2026-11-05">5 ноября 2026</time>
+          <h3>Музыкальная площадка «Единство в музыке»</h3>
+          <span class="news-card__more">Читать <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <a class="news-card reveal" href="https://bsk-bz.ru/%d0%bf%d1%80%d0%be%d1%84%d0%b5%d1%81%d1%81%d0%b8%d0%be%d0%bd%d0%b0%d0%bb%d0%b8%d1%82%d0%b5%d1%82-%d1%82%d1%8b-%d0%b2-%d1%85%d0%be%d1%80%d0%be%d1%88%d0%b5%d0%b9-%d0%ba%d0%be%d0%bc%d0%bf/" target="_blank" rel="noopener">
+        <div class="news-card__media">
+          <img src="assets/img/event-costumes.jpg" alt="Мероприятие в колледже" loading="lazy">
+          <span class="news-card__tag">Профессионалитет</span>
+        </div>
+        <div class="news-card__body">
+          <time datetime="2026-10-21">21 октября 2026</time>
+          <h3>«Профессионалитет — ты в хорошей компании!»</h3>
+          <span class="news-card__more">Читать <span class="material-symbols-outlined">arrow_forward</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROFESSIONALS BANNER ======================= -->
+<section class="band">
+  <div class="container band__inner reveal">
+    <div class="band__text">
+      <span class="band__label">Федеральный проект</span>
+      <h2>Профессионалитет</h2>
+      <p>Короткий путь от студента до востребованного специалиста: программа обучения вместе с предприятиями-партнёрами.</p>
+    </div>
+    <div class="band__actions">
+      <a class="btn btn--ink btn--lg" href="https://bsk-bz.ru/%d0%be%d0%bf-%d0%ba%d0%bb%d0%b0%d1%81%d1%82%d0%b5%d1%80/" target="_blank" rel="noopener">О кластере <span class="material-symbols-outlined">arrow_outward</span></a>
+    </div>
+    <span class="band__glyph material-symbols-outlined" aria-hidden="true">precision_manufacturing</span>
+  </div>
+</section>
+
+<!-- ======================= CONTACTS ======================= -->
+<section class="section section--paper" id="contacts">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>07 / Контакты</p>
+      <h2 class="section-title">Приходите,<br>мы на связи</h2>
+    </div>
+
+    <div class="contacts">
+      <div class="contacts__info reveal">
+        <div class="contact-block">
+          <span class="contact-block__label">Адрес</span>
+          <p>461040, г. Бузулук,<br>1 микрорайон, д. 28</p>
+        </div>
+        <div class="contact-block">
+          <span class="contact-block__label">Телефон</span>
+          <p><a href="tel:+73534257537">8 (35342) 5-75-37</a></p>
+        </div>
+        <div class="contact-block">
+          <span class="contact-block__label">Почта</span>
+          <p><a href="mailto:gapoubsk@yandex.ru">gapoubsk@yandex.ru</a></p>
+        </div>
+        <div class="contact-block">
+          <span class="contact-block__label">График директора</span>
+          <p>Пн–Пт: 8:00–17:00<br>Сб: 9:00–14:00<br>Вс: выходной</p>
+        </div>
+
+        <div class="map-card">
+          <iframe title="Карта: Бузулук, 1 микрорайон, 28" src="https://www.openstreetmap.org/export/embed.html?bbox=52.2500%2C52.7760%2C52.2900%2C52.8000&amp;layer=mapnik&amp;marker=52.7880%2C52.2700" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <h2>Напишите нам</h2>
+        <p>Вопрос о поступлении, обучении или сотрудничестве — ответим в рабочее время.</p>
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__">
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" placeholder="Ваш вопрос" required></textarea>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" required>
+          <span>Согласен на обработку персональных данных</span>
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">Отправить сообщение <span class="material-symbols-outlined">send</span></button>
+        <p class="form-note">Демонстрационная форма — сообщение не отправляется на сервер.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- sections:end -->
 </main>
+<!-- footer:start -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#top">
+          <img src="assets/img/bsk.svg" alt="">
+          <span class="brand__text">
+            <span class="brand__name">БСК</span>
+            <span class="brand__desc">Бузулукский<br>строительный колледж</span>
+          </span>
+        </a>
+        <p>Государственное автономное профессиональное образовательное учреждение Оренбургской области.</p>
+      </div>
+      <div role="navigation" class="footer__nav" aria-label="Разделы">
+        <h2 class="footer__heading">Разделы</h2>
+        <a href="about.html">О колледже</a>
+        <a href="specialties.html">Специальности</a>
+        <a href="applicants.html">Абитуриентам</a>
+        <a href="students.html">Студентам</a>
+        <a href="#life">Жизнь колледжа</a>
+        <a href="news.html">Новости</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+      <div role="navigation" class="footer__nav" aria-label="Полезное">
+        <h2 class="footer__heading">Полезное</h2>
+        <a href="https://bsk-bz.ru/%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f-%d0%be%d0%b1-%d0%be%d1%80%d0%b3%d0%b0%d0%bd%d0%b8%d0%b7%d0%b0%d1%86%d0%b8%d0%b8/" target="_blank" rel="noopener">Сведения об организации</a>
+        <a href="https://bsk-bz.ru/%d0%b0%d0%b2%d1%82%d0%be%d1%88%d0%ba%d0%be%d0%bb%d0%b0/" target="_blank" rel="noopener">Автошкола</a>
+        <a href="https://bsk-bz.ru/%d0%b1%d0%b8%d0%b1%d0%bb%d0%b8%d0%be%d1%82%d0%b5%d0%ba%d0%b0/" target="_blank" rel="noopener">Библиотека</a>
+        <a href="https://bsk-bz.ru/%d0%b2%d0%be%d1%81%d0%bf%d0%b8%d1%82%d0%b0%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%be%d1%82%d0%b4%d0%b5%d0%bb/" target="_blank" rel="noopener">Воспитательный отдел</a>
+        <a href="https://bsk-bz.ru/%d1%86%d0%b5%d0%bd%d1%82%d1%80-%d0%ba%d0%b0%d1%80%d1%8c%d0%b5%d1%80%d1%8b/" target="_blank" rel="noopener">Центр карьеры</a>
+      </div>
+      <div class="footer__contacts">
+        <h2 class="footer__heading">Контакты</h2>
+        <a href="tel:+73534257537">8 (35342) 5-75-37</a>
+        <a href="mailto:gapoubsk@yandex.ru">gapoubsk@yandex.ru</a>
+        <p>461040, г. Бузулук,<br>1 микрорайон, д. 28</p>
+        <div class="footer__social">
+          <a href="https://vk.com/" target="_blank" rel="noopener" aria-label="VK — ВКонтакте">VK</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="TG — Telegram">TG</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__wordmark" aria-hidden="true">БСК<span>1952</span></div>
+
+    <div class="footer__bottom">
+      <p>© 2026 ГАПОУ «Бузулукский строительный колледж»</p>
+      <p class="footer__disclaimer">Демонстрационный концепт редизайна. Не является официальным сайтом.</p>
+      <div class="footer__bottom-links">
+        <a href="#top">Наверх <span class="material-symbols-outlined">arrow_upward</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+<!-- footer:end -->
+<script src="js/app.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const menu = $('dialog');
 $('nav button').onclick = () => menu.showModal();
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.close());
 $('.close').onclick = () => menu.close();
 const photos = [['workshop-2','В мастерской'],['welding-2','Практика по армированию'],['students-line','Творческий коллектив']];
 let slide = 0;
@@ -292,8 +784,11 @@ function makeLens(bar,ring) {
 }
 simple.addEventListener('change',()=>location.reload());
 const links = [...document.querySelectorAll('nav a')];
+const more = $('nav button');
+const destinations = [links[0],more,links[1],links[2],more];
+const sections = ['#home','#about','#programs','#apply','#students'].map($);
 function sync() {
-  const current = links.filter(a => $(a.hash).getBoundingClientRect().top <= innerHeight*.42).pop() || links[0];
+  const current = destinations[sections.findLastIndex(s=>s.getBoundingClientRect().top <= innerHeight*.35)] || links[0];
   if (current.hasAttribute('aria-current')) return;
   $('nav [aria-current]').removeAttribute('aria-current');
   current.setAttribute('aria-current','location');
@@ -329,6 +824,7 @@ Promise.all([page('index.html'),page('specialties.html')]).then(([home,catalog])
   $('#list').replaceChildren(...rows);
   const buttons = home.querySelectorAll('.chip');
   buttons.forEach(btn=>{
+    btn.className='';
     $('.filters').append(btn);
     resize.observe(btn);
     btn.onclick=()=>{
@@ -344,4 +840,5 @@ Promise.all([page('index.html'),page('specialties.html')]).then(([home,catalog])
   });
 }).catch(()=>$('.filters').remove());
 </script>
+</body>
 </html>
