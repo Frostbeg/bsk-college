@@ -14,7 +14,6 @@ function copy(name,from,to) {
   let block = home.slice(start,end).trim()
     .replace('id="admission"','id="apply"')
     .replaceAll('href="#admission"','href="#apply"')
-    .replace(/<svg class="brand__cube"[\s\S]*?<\/svg>/,'<img src="assets/img/bsk.svg" alt="">')
     .replaceAll('<nav class="footer__nav"', '<div role="navigation" class="footer__nav"')
     .replaceAll('</nav>', '</div>');
   if (name === 'footer') {

@@ -42,23 +42,7 @@ function topbar() {
 function brand(href = "index.html") {
   return `
     <a class="brand" href="${href}" aria-label="БСК — Бузулукский строительный колледж, на главную">
-      <svg class="brand__cube" viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e2d6"/>
-          </linearGradient>
-          <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#e8491d"/>
-          </linearGradient>
-          <linearGradient id="cubeRight" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4d6cff"/><stop offset="1" stop-color="#1b3fa0"/>
-          </linearGradient>
-        </defs>
-        <path d="M32 4 58 18 32 32 6 18Z" fill="url(#cubeTop)" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M6 18 32 32v28L6 46Z" fill="url(#cubeLeft)" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M58 18 32 32v28l26-14Z" fill="url(#cubeRight)" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M20 43V27l7 4v16M37 49V33l7 4v12" fill="none" stroke="#121316" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
+      <img class="brand__cube" src="assets/img/bsk.svg" alt="">
       <span class="brand__text">
         <span class="brand__name">БСК</span>
         <span class="brand__desc">Бузулукский<br>строительный колледж</span>
@@ -117,11 +101,7 @@ function footer() {
     <div class="footer__top">
       <div class="footer__brand">
         <a class="brand brand--footer" href="index.html">
-          <svg class="brand__cube" viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M32 4 58 18 32 32 6 18Z" fill="#f5f1e8" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M6 18 32 32v28L6 46Z" fill="#ff5a1f" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M58 18 32 32v28l26-14Z" fill="#3b5bdb" stroke="#121316" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
+          <img class="brand__cube" src="assets/img/bsk.svg" alt="">
           <span class="brand__text">
             <span class="brand__name">БСК</span>
             <span class="brand__desc">Бузулукский<br>строительный колледж</span>
@@ -825,7 +805,7 @@ ${pagenav("contacts")}
       <div class="contact-block"><span class="contact-block__label">Электронная почта</span><p><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
       <div class="contact-block"><span class="contact-block__label">Режим работы</span><p>Пн–Пт: 8:00–17:00<br>Сб: 9:00–14:00<br>Вс: выходной</p></div>
       <div class="map-card">
-        <iframe title="Карта: Бузулук, 1 микрорайон, 28" src="https://www.openstreetmap.org/export/embed.html?bbox=52.2500%2C52.7760%2C52.2900%2C52.8000&amp;layer=mapnik&amp;marker=52.7880%2C52.2700" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <iframe title="Карта: Бузулук, 1 микрорайон, 28" src="https://www.openstreetmap.org/export/embed.html?bbox=52.245394%2C52.773975%2C52.249394%2C52.776375&amp;layer=mapnik&amp;marker=52.775175%2C52.247394" loading="lazy" referrerpolicy="no-referrer"></iframe>
       </div>
     </div>
 

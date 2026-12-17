@@ -878,12 +878,12 @@ body.menu-open { overflow: hidden; }
   font-size: 2.4rem;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -.05em;
-  color: transparent;
-  -webkit-text-stroke: 1.2px var(--ink);
-  transition: color .25s, -webkit-text-stroke-color .25s;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  transition: color .25s;
 }
-.step:hover .step__num { color: var(--orange); -webkit-text-stroke-color: var(--orange); }
+.step:hover .step__num { color: var(--orange-2); }
 .step h3 {
   font-family: var(--font-display);
   font-size: 1.125rem;
@@ -1071,7 +1071,7 @@ body.menu-open { overflow: hidden; }
   transition: transform .3s var(--ease);
 }
 .life__tile:hover { transform: translateY(-4px); }
-.life__tile--tall { min-height: 100%; padding: 0; }
+.life__tile--tall { min-height: 100%; }
 .life__tile--photo img {
   position: absolute;
   inset: 0;
@@ -1087,24 +1087,9 @@ body.menu-open { overflow: hidden; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, transparent 30%, rgba(10, 12, 16, .78));
+  background: linear-gradient(180deg, transparent 30%, rgba(10, 12, 16, .88));
 }
-.life__overlay {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 24px;
-  color: var(--paper);
-}
-.life__tile--tall .life__overlay { position: absolute; inset: auto 0 0; }
-.life__overlay strong {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -.02em;
-}
+.life__tile--photo { color: var(--paper); }
 .life__tile--orange { background: var(--orange); color: var(--ink); }
 .life__tile--blue { background: var(--blue); color: var(--paper); }
 .life__tile--dark { background: var(--ink-3); color: var(--paper); }
@@ -1208,7 +1193,7 @@ body.menu-open { overflow: hidden; }
   align-items: center;
   gap: 6px;
   margin-top: auto;
-  padding-top: 6px;
+  line-height: 1.25;
   font-size: .75rem;
   font-weight: 500;
   color: rgba(244, 240, 232, .7);
@@ -1416,16 +1401,15 @@ body.menu-open { overflow: hidden; }
   font-family: var(--font-display);
   font-size: clamp(5rem, 19vw, 17rem);
   font-weight: 600;
-  line-height: .8;
-  letter-spacing: -.06em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(244, 240, 232, .22);
+  line-height: 1;
+  letter-spacing: -.035em;
+  color: rgba(244, 240, 232, .18);
   user-select: none;
   overflow: hidden;
 }
 .footer__wordmark span {
   font-size: clamp(1rem, 2.4vw, 2.2rem);
-  -webkit-text-stroke: 0;
+  letter-spacing: 0;
   color: var(--orange);
   line-height: 1;
   padding-top: .4em;
@@ -1620,7 +1604,7 @@ html.a11y .hero__lead, html.a11y .service--wide .service__text { color: #fff; }
   .schedule-banner { flex-wrap: wrap; }
   .schedule-banner__text { flex-basis: calc(100% - 60px); }
   .schedule-banner .btn { width: 100%; }
-  .news-card--lead .news-card__body { padding: 18px; }
+  .news-card--lead .news-card__body { padding: 20px; }
   .openday { padding: 22px; }
   .contact-form { padding: 22px; }
   .footer__wordmark { display: none; }
